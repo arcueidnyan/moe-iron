@@ -18,3 +18,16 @@ npm run dev
 ```
 
 Откройте адрес, который выведет Vite. Команда `npm run build` собирает статическую версию в `dist/`.
+
+## Windows
+
+Скачайте `Moe-Iron-0.2.0-windows-x64.exe` со [страницы релизов](https://github.com/arcueidnyan/moe-iron/releases) и откройте файл. Это переносимая сборка для Windows x64. Игра и её ресурсы входят в EXE.
+
+### Сборка из исходников
+
+```sh
+npm ci
+npm run build:win
+```
+
+EXE появится в `release/`. Electron запускает ту же игру на Phaser локально. Команда `npm start` собирает и открывает настольную версию в текущей ОС для проверки перед выпуском.

@@ -1,17 +1,23 @@
 {
   "name": "moe-iron",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=./"
+    "build": "vite build --base=./",
+    "start": "npm run build && electron .",
+    "build:win": "npm run build && electron-builder --win portable --x64 --publish never"
   },
   "dependencies": {
     "d3-delaunay": "^6.0.6",
     "phaser": "^3.90.0"
   },
   "devDependencies": {
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
     "vite": "^7.3.8"
-  }
+  },
+  "main": "desktop/main.cjs",
+  "description": "Moe Iron turn-based strategy game"
 }
