@@ -3,24 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11181c">
   <title>Moe Iron</title>
-  <style>
-    body { margin: 0; background: #101924; color: #eef5ff; font: 16px system-ui; }
-    main { max-width: 680px; margin: 36px auto; padding: 0 16px; }
-    h1 { margin-bottom: 8px; }
-    p { color: #c7d6e5; }
-    canvas { display: block; max-width: 100%; height: auto; }
-    button { padding: 9px 14px; font: inherit; cursor: pointer; }
-  </style>
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <main>
-    <h1>Moe Iron</h1>
-    <p>Кадет Рин · Возьми все красные провинции за 6 ходов. Выбирай провинции рядом с синими.</p>
-    <div id="map"></div>
-    <p id="status" role="status"></p>
-    <button id="restart">Начать заново</button>
+  <header class="top">
+    <div class="brand">MOE <span>IRON</span><small>Операция «Медный перевал»</small></div>
+    <div class="stat"><span>Ход</span><strong id="turn"></strong></div>
+    <div class="stat"><span>Промышленность</span><strong id="industry"></strong></div>
+    <button id="end" class="primary">Завершить ход <span>→</span></button>
+  </header>
+  <main class="command">
+    <section class="theater" aria-label="Карта операции">
+      <div class="map-header"><div><h1>Медный перевал</h1><p>Удержите Астерхольм и захватите хотя бы один чужой штаб за 12 ходов.</p></div>
+        <button id="supply" aria-pressed="false">Снабжение</button>
+      </div>
+      <div id="map"></div>
+      <div class="legend"><span><i class="front"></i>Фронт</span><span><i class="route"></i>Приказ</span><span><b>★</b> Штаб</span><span><b>▪</b> Промышленность</span></div>
+    </section>
+    <aside>
+      <div class="factions" id="factions"></div>
+      <section class="panel" aria-label="Приказы армии">
+        <h2 id="selection">Приказы армии</h2>
+        <p id="detail">Выберите синюю армию на карте.</p>
+        <p id="order" aria-live="polite"></p>
+        <div class="orders">
+          <button id="hold" disabled>Окопаться</button>
+          <button id="reinforce" disabled>Пополнить · 3</button>
+        </div>
+      </section>
+      <section class="panel dispatch">
+        <h2>Сводка</h2>
+        <ul id="log" aria-live="polite"></ul>
+      </section>
+    </aside>
   </main>
+  <footer><span>Щёлкните синюю армию, затем соседнюю провинцию. Бои и переброски происходят в конце хода.</span><button id="restart">Начать заново</button></footer>
   <script type="module" src="/src.js"></script>
 </body>
 </html>
